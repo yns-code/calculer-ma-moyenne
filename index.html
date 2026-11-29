@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Calculette de moyennes</title>
+  <!-- Polices libres (SIL OFL) : Instrument Sans pour l'interface, Caveat pour le stylo rouge -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="calculs.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <button class="bouton-theme" id="bouton-theme" type="button" aria-label="Thème actuel : clair. Passer au thème sombre" aria-pressed="false">
+    <span class="bouton-theme__icone" aria-hidden="true">☀</span>
+    <span class="bouton-theme__texte">Thème clair</span>
+  </button>
+  <main class="conteneur">
+
+    <!-- Accueil -->
+    <section class="vue accueil" id="vue-accueil" aria-labelledby="titre-accueil">
+      <p class="surtitre">Calculette de moyennes</p>
+      <h1 id="titre-accueil" tabindex="-1">Quelle <span class="accueil__mot-souligne">moyenne</span> veux-tu calculer ?</h1>
+      <p class="introduction">Tape les notes une par une, ou colle un relevé de notes copié depuis Pronote.</p>
+      <nav class="accueil__choix" aria-label="Type de calcul">
+        <a class="entree" href="#manuel">
+          <span class="entree__titre surligneur">Entrer les moyennes</span>
+          <span class="entree__description">Saisir les notes sur 20 à la main</span>
+          <span class="entree__fleche" aria-hidden="true">→</span>
+        </a>
+        <a class="entree" href="#tableau">
+          <span class="entree__titre surligneur">Coller un relevé de notes</span>
+          <span class="entree__description">Copier-coller depuis Pronote</span>
+          <span class="entree__fleche" aria-hidden="true">→</span>
+        </a>
+      </nav>
+    </section>
+
+    <!-- Saisie manuelle -->
+    <section class="vue" id="vue-manuel" aria-labelledby="titre-manuel" hidden>
+      <a class="retour" href="#accueil">← Accueil</a>
+      <h1 id="titre-manuel" tabindex="-1">Entrer les moyennes</h1>
+      <p class="introduction">Une ligne par note, sur 20. La virgule et le point fonctionnent.</p>
+      <div class="feuille">
+        <div class="notes" id="liste-notes" role="group" aria-label="Notes sur 20"></div>
+        <div class="actions">
+          <button class="bouton-texte" id="ajouter-note" type="button">+ Ajouter une note</button>
+          <button class="bouton-texte" id="retirer-note" type="button">− Supprimer une note</button>
+          <button class="bouton-calcul actions__calcul" id="calculer-manuel" type="button">Calculer</button>
+        </div>
+        <div id="erreur-manuel" role="alert"></div>
+      </div>
+      <div id="resultat-manuel" aria-live="polite"></div>
+    </section>
+
+    <!-- Relevé de notes collé -->
+    <section class="vue" id="vue-tableau" aria-labelledby="titre-tableau" hidden>
+      <a class="retour" href="#accueil">← Accueil</a>
+      <h1 id="titre-tableau" tabindex="-1">Coller un relevé de notes</h1>
+      <p class="introduction">Copie ton relevé de notes depuis Pronote, puis colle-le dans la zone. Chaque note est ramenée sur 20 et pondérée par son coefficient, puis on calcule la moyenne de chaque matière et la moyenne générale.</p>
+      <details class="exemple guide-import">
+        <summary class="exemple__resume">Comment importer mon relevé depuis Pronote ?</summary>
+        <ol class="guide-import__liste">
+          <li>Ouvre Pronote, puis va dans <strong>Notes</strong> et <strong>Relevé</strong>.</li>
+          <li>Sélectionne avec ta souris uniquement le relevé contenant toutes les notes du trimestre souhaité.</li>
+          <li>Copie la sélection : <strong>⌘ + C</strong> sur Mac, <strong>Ctrl + C</strong> sur Windows, ou utilise <strong>Copier</strong> sur téléphone.</li>
+          <li>Sur ce site, ouvre la page <strong>Coller un relevé de notes</strong>.</li>
+          <li>Dans la zone de texte, colle ce que tu as copié : <strong>⌘ + V</strong> sur Mac, <strong>Ctrl + V</strong> sur Windows, ou utilise <strong>Coller</strong> sur téléphone.</li>
+          <li>Appuie sur <strong>Calculer</strong> : ta moyenne s’affiche.</li>
+        </ol>
+      </details>
+      <details class="exemple">
+        <summary class="exemple__resume">Voir un exemple de relevé</summary>
+        <pre class="exemple__texte" id="exemple-releve" role="region" aria-label="Exemple de relevé de notes" tabindex="0"></pre>
+        <button class="bouton-texte" id="utiliser-exemple" type="button">Utiliser cet exemple</button>
+      </details>
+      <div class="feuille">
+        <label class="etiquette-champ" for="zone-releve">Ton relevé de notes</label>
+        <textarea class="zone-releve" id="zone-releve" spellcheck="false" placeholder="Colle ton relevé ici"></textarea>
+        <div class="actions">
+          <button class="bouton-calcul" id="calculer-releve" type="button">Calculer</button>
+        </div>
+        <div id="erreur-releve" role="alert"></div>
+      </div>
+      <div id="resultat-releve" aria-live="polite"></div>
+    </section>
+
+  </main>
+</body>
+</html>
